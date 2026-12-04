@@ -109,6 +109,137 @@ body.light .history-item{color:#39324b}
 .cards{grid-template-columns:1fr}
 .hide-mobile{display:none}
 }
+ 
+/* ABHINOVA — ANIMATED SCIENTIFIC BACKGROUND */
+
+body {
+  background: #101d35;
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(ellipse at 20% 30%, #00cfff30, transparent 45%),
+    radial-gradient(ellipse at 80% 70%, #8055ff25, transparent 45%),
+    linear-gradient(125deg, #101d35, #142b48, #101b35);
+
+  background-size: 180% 180%;
+  animation: scientificGlow 16s ease-in-out infinite alternate;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    repeating-linear-gradient(
+      115deg,
+      transparent 0px,
+      transparent 90px,
+      #39dfff0c 92px,
+      transparent 94px
+    ),
+    repeating-linear-gradient(
+      25deg,
+      transparent 0px,
+      transparent 130px,
+      #8a75ff0c 132px,
+      transparent 134px
+    );
+
+  animation: gridFlow 35s linear infinite;
+}
+
+@keyframes scientificGlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes gridFlow {
+  from {
+    transform: translate3d(-3%, -2%, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) rotate(3deg);
+  }
+}
+
+/* Floating light trails */
+
+.app {
+  position: relative;
+  z-index: 1;
+}
+
+.main {
+  position: relative;
+  overflow: hidden;
+}
+
+.main::before,
+.main::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 2px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .35;
+  filter: blur(2px);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #00e5ff,
+    #8b5cff,
+    transparent
+  );
+}
+
+.main::before {
+  top: 27%;
+  left: -450px;
+  animation: lightTrail 13s linear infinite;
+}
+
+.main::after {
+  top: 68%;
+  left: -450px;
+  animation: lightTrail 19s linear infinite;
+  animation-delay: 5s;
+}
+
+@keyframes lightTrail {
+  0% {
+    transform: translateX(0) rotate(-12deg);
+  }
+  100% {
+    transform: translateX(160vw) rotate(-12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .main::before,
+  .main::after {
+    animation: none !important;
+  }
+}
+
 </style>
 </head>
 <body>
