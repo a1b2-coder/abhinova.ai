@@ -5,186 +5,123 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080817">
-<title>ABHINOVA AI 2.0 — ABNEX AI</title>
-
+<title>ABHINOVA AI 2.0 | ABNEX AI</title>
 <style>
 :root{
- --bg:#080817;--panel:#101027;--panel2:#171731;
- --text:#f4f1ff;--muted:#9998b8;
- --purple:#a855f7;--cyan:#00e5ff;
- --border:rgba(168,85,247,.25);
+--bg:#080817;--panel:#101027;--panel2:#191932;
+--text:#f4f1ff;--muted:#9998b8;
+--purple:#a855f7;--cyan:#00e5ff;
+--border:rgba(168,85,247,.25);
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:
- radial-gradient(ellipse at 15% 10%,#7023b42c,transparent 40%),
- radial-gradient(ellipse at 85% 90%,#00b4ff20,transparent 40%),var(--bg);
- color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;
- height:100vh;overflow:hidden
-}
-button,input,textarea{font:inherit}
+body{margin:0;background:radial-gradient(ellipse at 15% 10%,#7023b42c,transparent 40%),radial-gradient(ellipse at 85% 90%,#00b4ff20,transparent 40%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;height:100vh;overflow:hidden}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer;color:inherit}
-.app{display:flex;height:100vh;width:100%}
-.sidebar{
- width:270px;flex-shrink:0;background:#0c0c1ff2;
- border-right:1px solid var(--border);padding:18px 14px;
- display:flex;flex-direction:column;z-index:5;transition:.25s
-}
-.brand{display:flex;align-items:center;gap:12px;padding:5px 5px 22px}
-.logo{
- width:44px;height:44px;border-radius:14px;display:grid;
- place-items:center;font-size:24px;font-weight:900;
- background:linear-gradient(135deg,#9b42ff,#00d9ff);
- box-shadow:0 0 22px #933bff70
-}
+.app{display:flex;height:100vh}
+.sidebar{width:270px;flex-shrink:0;background:#0c0c1ff2;border-right:1px solid var(--border);padding:16px 13px;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 5px 20px}
+.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:900;background:linear-gradient(135deg,#9b42ff,#00d9ff);box-shadow:0 0 22px #933bff70}
 .brand h2{font-size:17px;letter-spacing:2px;margin:0}
 .brand small{color:var(--cyan);font-size:10px;letter-spacing:1px}
-.new-chat{
- width:100%;padding:13px;border:1px solid var(--purple);
- background:linear-gradient(100deg,#7625b9,#292c76);
- border-radius:12px;font-weight:700;margin-bottom:20px
-}
-.section-label{color:var(--muted);font-size:10px;letter-spacing:2px;margin:8px 7px}
+.new-chat{width:100%;padding:12px;border:1px solid var(--purple);background:linear-gradient(100deg,#7625b9,#292c76);border-radius:12px;font-weight:700;margin-bottom:12px}
+.section-label{color:var(--muted);font-size:10px;letter-spacing:2px;margin:12px 7px 7px}
+.side-search{width:100%;padding:10px;background:#17172f;color:white;border:1px solid var(--border);border-radius:9px;outline:none}
 .history{overflow-y:auto;flex:1}
-.history-item{
- padding:11px 9px;border-radius:9px;color:#c9c5e4;
- font-size:12px;cursor:pointer;margin-bottom:5px;
- display:flex;gap:8px;align-items:center;border:1px solid transparent
-}
+.history-item{padding:10px 8px;border-radius:9px;color:#c9c5e4;font-size:12px;cursor:pointer;margin-bottom:4px;display:flex;gap:7px;align-items:center;border:1px solid transparent}
 .history-item:hover,.history-item.active{background:#292044;border-color:#8b42c8}
 .history-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .delete-chat{border:0;background:transparent;color:#aaa}
-.owner{font-size:12px;color:var(--muted);padding:12px 4px;line-height:1.7}
+.owner{font-size:12px;color:var(--muted);padding:10px 4px;line-height:1.7}
 .owner strong{color:var(--cyan)}
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar{
- height:67px;flex-shrink:0;display:flex;align-items:center;
- justify-content:space-between;padding:0 22px;
- border-bottom:1px solid var(--border);background:#0a0a1bbc
-}
+.topbar{height:64px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--border);background:#0a0a1bbc}
 .top-left{display:flex;align-items:center;gap:12px}
 .menu-btn{display:none;background:none;border:0;font-size:22px}
 .status{font-size:10px;color:#6dffbd;letter-spacing:1px;margin-top:4px}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#36ff9d;margin-right:5px}
-.top-actions{display:flex;gap:8px}
-.icon-btn,.tool{
- background:#17172f;border:1px solid var(--border);
- border-radius:9px;padding:9px 11px;font-size:12px
-}
+.top-actions{display:flex;gap:7px}
+.icon-btn,.tool{background:#17172f;border:1px solid var(--border);border-radius:9px;padding:9px 11px;font-size:12px}
 .icon-btn:hover,.tool:hover{border-color:var(--cyan);color:var(--cyan)}
-.modebar{
- display:flex;gap:8px;padding:12px 20px;overflow-x:auto;
- border-bottom:1px solid #ffffff0b
-}
-.mode{
- white-space:nowrap;border:1px solid var(--border);
- border-radius:20px;padding:8px 13px;background:#121228;
- color:#bdb8dc;font-size:11px
-}
+.modebar{display:flex;gap:7px;padding:11px 17px;overflow-x:auto;border-bottom:1px solid #ffffff0b}
+.mode{white-space:nowrap;border:1px solid var(--border);border-radius:20px;padding:8px 12px;background:#121228;color:#bdb8dc;font-size:11px}
 .mode.active{color:white;border-color:var(--cyan);background:#123047}
-.chat-area{flex:1;overflow-y:auto;padding:25px 18px}
-.messages{max-width:880px;margin:auto}
-.welcome{
- min-height:60vh;display:flex;flex-direction:column;
- justify-content:center;align-items:center;text-align:center
-}
+.chat-area{flex:1;overflow-y:auto;padding:20px 17px}
+.messages{max-width:900px;margin:auto}
+.welcome{min-height:55vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .welcome-logo{font-size:55px;filter:drop-shadow(0 0 20px #a855f7)}
-.welcome h1{
- font-size:clamp(30px,6vw,49px);letter-spacing:4px;margin:5px;
- background:linear-gradient(90deg,#d18aff,#00e5ff,#ff55d4);
- -webkit-background-clip:text;background-clip:text;color:transparent
-}
+.welcome h1{font-size:clamp(30px,6vw,49px);letter-spacing:4px;margin:5px;background:linear-gradient(90deg,#d18aff,#00e5ff,#ff55d4);-webkit-background-clip:text;background-clip:text;color:transparent}
 .welcome p{color:var(--muted);font-size:13px;line-height:1.7}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(550px,100%);margin-top:20px}
-.suggestion{
- text-align:left;padding:14px;border:1px solid var(--border);
- border-radius:12px;background:#111128;color:#ddd8f7;font-size:12px
-}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(570px,100%);margin-top:18px}
+.suggestion{text-align:left;padding:14px;border:1px solid var(--border);border-radius:12px;background:#111128;color:#ddd8f7;font-size:12px}
 .suggestion strong{display:block;color:var(--cyan);margin-bottom:5px}
-.message{display:flex;gap:11px;margin:22px 0;align-items:flex-start}
+.message{display:flex;gap:10px;margin:20px 0;align-items:flex-start}
 .message.user{flex-direction:row-reverse}
-.avatar{
- width:34px;height:34px;flex-shrink:0;display:grid;
- place-items:center;border-radius:11px;
- background:linear-gradient(135deg,#7625b9,#087f9e);font-weight:bold
-}
+.avatar{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#7625b9,#087f9e);font-weight:bold}
 .user .avatar{background:linear-gradient(135deg,#d62bb5,#7625b9)}
-.bubble{
- max-width:min(82%,740px);padding:14px 16px;
- border:1px solid var(--border);border-radius:15px;
- background:#14142b;line-height:1.7;font-size:14px;overflow-wrap:anywhere
-}
+.bubble{max-width:min(84%,760px);padding:14px 16px;border:1px solid var(--border);border-radius:15px;background:#14142b;line-height:1.7;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
 .user .bubble{background:linear-gradient(135deg,#30204d,#172b43);border-color:#8c4cbe}
 .bubble pre{white-space:pre-wrap;overflow-x:auto;padding:12px;border-radius:9px;background:#080817;border:1px solid #34304f;font-size:12px}
 .bubble code{color:#6cecff}
 .message-tools{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 .message-tools button{border:1px solid var(--border);background:#111128;padding:6px 9px;border-radius:7px;font-size:10px;color:#aaa}
-.typing{color:var(--cyan);padding:15px;font-size:13px}
-.composer-wrap{padding:10px 18px 15px;background:linear-gradient(transparent,#09091b 30%)}
-.composer{max-width:880px;margin:auto}
-.input-box{
- display:flex;align-items:flex-end;gap:8px;padding:9px;
- border:1px solid #7844a8;border-radius:17px;background:#121229
-}
+.composer-wrap{padding:9px 17px 13px;background:linear-gradient(transparent,#09091b 30%)}
+.composer{max-width:900px;margin:auto}
+.input-box{display:flex;align-items:flex-end;gap:7px;padding:8px;border:1px solid #7844a8;border-radius:17px;background:#121229}
 .input-box:focus-within{border-color:var(--cyan)}
-#prompt{
- flex:1;resize:none;min-height:42px;max-height:150px;
- background:transparent;border:0;outline:0;color:white;
- padding:10px 5px;font-size:14px
-}
+#prompt{flex:1;resize:none;min-height:42px;max-height:150px;background:transparent;border:0;outline:0;color:white;padding:10px 5px;font-size:14px}
 #prompt::placeholder{color:#777593}
-.send-btn{
- width:43px;height:43px;border:0;border-radius:12px;
- background:linear-gradient(135deg,#a855f7,#00bfe8);
- font-size:19px;font-weight:900
-}
+.send-btn{width:43px;height:43px;border:0;border-radius:12px;background:linear-gradient(135deg,#a855f7,#00bfe8);font-size:19px;font-weight:900}
 .send-btn:disabled{opacity:.4}
 .tool-row{display:flex;align-items:center;justify-content:space-between;margin-top:9px;gap:8px;flex-wrap:wrap}
 .tool-group{display:flex;gap:6px;flex-wrap:wrap}
-.disclaimer{text-align:center;color:#77748f;font-size:10px;margin-top:9px}
+.disclaimer{text-align:center;color:#77748f;font-size:10px;margin-top:8px}
+.panel{max-width:900px;margin:10px auto 18px;padding:17px;background:#121229;border:1px solid var(--border);border-radius:15px}
+.panel h3{margin:0 0 8px;color:var(--cyan)}
+.panel p{font-size:12px;color:var(--muted);line-height:1.6}
+.panel input,.panel textarea,.panel select{width:100%;padding:11px;background:#09091b;color:white;border:1px solid #55406d;border-radius:9px;margin:6px 0 10px}
+.panel textarea{min-height:90px;resize:vertical}
+.panel-actions{display:flex;gap:8px;flex-wrap:wrap}
+.panel button{padding:10px 13px;border:1px solid var(--border);border-radius:9px;background:#252044}
+.panel button.primary{background:linear-gradient(100deg,#7625b9,#087f9e)}
+.list-item{padding:10px;border:1px solid var(--border);border-radius:9px;margin:7px 0;font-size:12px}
 .modal-bg{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:20;padding:15px}
 .modal-bg.show{display:grid}
-.modal{width:min(430px,100%);padding:22px;background:#15152f;border:1px solid #894bc2;border-radius:17px}
+.modal{width:min(440px,100%);max-height:85vh;overflow:auto;padding:22px;background:#15152f;border:1px solid #894bc2;border-radius:17px}
 .modal p{font-size:13px;color:var(--muted);line-height:1.6}
+.modal input,.modal textarea{width:100%;padding:11px;margin:8px 0 14px;background:#09091b;color:white;border:1px solid #555;border-radius:8px}
 .modal button{padding:10px 15px;border-radius:9px;border:1px solid var(--border);background:#252044}
-.toast{
- position:fixed;bottom:100px;left:50%;transform:translateX(-50%);
- background:#252044;border:1px solid var(--cyan);padding:10px 16px;
- border-radius:10px;font-size:12px;display:none;z-index:30
-}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#252044;border:1px solid var(--cyan);padding:10px 16px;border-radius:10px;font-size:12px;display:none;z-index:30;max-width:90%;text-align:center}
 #fileInput{display:none}
 body.light{--bg:#f0effa;--text:#201934;--muted:#68627c;--border:rgba(105,55,160,.2);background:#f0effa;color:#201934}
 body.light .sidebar,body.light .topbar{background:#fff}
-body.light .mode,body.light .icon-btn,body.light .tool,body.light .suggestion,body.light .input-box,body.light .bubble{background:#fff;color:#29213c}
+body.light .mode,body.light .icon-btn,body.light .tool,body.light .suggestion,body.light .input-box,body.light .bubble,body.light .panel{background:#fff;color:#29213c}
 body.light #prompt{color:#201934}
 body.light .history-item{color:#39324b}
 @media(max-width:750px){
- .sidebar{position:fixed;left:-290px;top:0;bottom:0}
- .sidebar.open{left:0;box-shadow:15px 0 50px #0009}
- .menu-btn{display:block}
- .topbar{padding:0 12px}
- .modebar{padding:10px}
- .chat-area{padding:13px 10px}
- .composer-wrap{padding:8px 9px 12px}
- .bubble{max-width:86%;font-size:13px}
- .cards{grid-template-columns:1fr}
- .hide-mobile{display:none}
+.sidebar{position:fixed;left:-290px;top:0;bottom:0;transition:.25s}
+.sidebar.open{left:0;box-shadow:15px 0 50px #0009}
+.menu-btn{display:block}
+.topbar{padding:0 10px}
+.modebar{padding:9px}
+.chat-area{padding:12px 9px}
+.composer-wrap{padding:7px 8px 10px}
+.bubble{max-width:88%;font-size:13px}
+.cards{grid-template-columns:1fr}
+.hide-mobile{display:none}
 }
 </style>
 </head>
-
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
- <div class="brand">
-  <div class="logo">A</div>
-  <div><h2>ABHINOVA</h2><small>POWERED BY ABNEX AI</small></div>
- </div>
+ <div class="brand"><div class="logo">A</div><div><h2>ABHINOVA</h2><small>POWERED BY ABNEX AI</small></div></div>
  <button class="new-chat" onclick="newChat()">＋ New Conversation</button>
+ <input class="side-search" id="chatSearch" placeholder="Search conversations..." oninput="renderHistory()">
  <div class="section-label">CHAT HISTORY</div>
  <div class="history" id="history"></div>
  <div class="owner">
   <button class="tool" style="width:100%" onclick="openSettings()">⚙ Settings</button>
+  <button class="tool" style="width:100%;margin-top:7px" onclick="openWorkspace()">🗂 Workspace</button>
   <p>Developed by <strong>ABNEX AI</strong><br>Your ideas. Your intelligence.</p>
  </div>
 </aside>
@@ -193,19 +130,16 @@ body.light .history-item{color:#39324b}
 <header class="topbar">
  <div class="top-left">
   <button class="menu-btn" onclick="toggleSidebar()">☰</button>
-  <div>
-   <b>ABHINOVA AI 2.0</b>
-   <div class="status"><span class="dot"></span>AI SYSTEM ONLINE</div>
-  </div>
+  <div><b>ABHINOVA AI 2.0</b><div class="status"><span class="dot"></span>AI SYSTEM ONLINE</div></div>
  </div>
  <div class="top-actions">
-  <button class="icon-btn hide-mobile" onclick="exportChat()" title="Export">⇩</button>
+  <button class="icon-btn hide-mobile" onclick="exportChat()">⇩</button>
   <button class="icon-btn" onclick="toggleTheme()">◐</button>
   <button class="icon-btn" onclick="openSettings()">⚙</button>
  </div>
 </header>
 
-<nav class="modebar" id="modebar">
+<nav class="modebar">
  <button class="mode active" data-mode="general" onclick="setMode('general',this)">✦ General</button>
  <button class="mode" data-mode="study" onclick="setMode('study',this)">🎓 Study</button>
  <button class="mode" data-mode="coding" onclick="setMode('coding',this)">⌘ Coding</button>
@@ -217,6 +151,7 @@ body.light .history-item{color:#39324b}
 </nav>
 
 <section class="chat-area" id="chatArea">
+ <div id="toolPanel"></div>
  <div class="messages" id="messages"></div>
 </section>
 
@@ -234,6 +169,8 @@ body.light .history-item{color:#39324b}
     <button class="tool" onclick="newChat()">＋ New chat</button>
     <button class="tool" onclick="exportChat()">⇩ Export</button>
     <button class="tool" onclick="clearCurrent()">⌫ Clear</button>
+    <button class="tool" onclick="openImageStudio()">✧ Image Studio</button>
+    <button class="tool" onclick="openMemory()">🧠 Memory</button>
    </div>
    <div style="font-size:10px;color:#77748f">GEMINI AI ENGINE · V2.0</div>
   </div>
@@ -248,331 +185,407 @@ body.light .history-item{color:#39324b}
   <h3>⚙ ABHINOVA Settings</h3>
   <p>Customize your experience.</p>
   <label style="font-size:12px">Display name</label>
-  <input id="displayName" placeholder="Your name" style="width:100%;padding:11px;margin:8px 0 15px;background:#09091b;color:white;border:1px solid #555;border-radius:8px">
-  <p>Your conversations are saved in this browser.</p>
+  <input id="displayName" placeholder="Your name">
+  <label style="font-size:12px">Preferred language</label>
+  <select id="voiceLanguage" style="width:100%;padding:10px;background:#09091b;color:white;border:1px solid #555;border-radius:8px;margin:8px 0 14px">
+   <option value="en-IN">English (India)</option>
+   <option value="hi-IN">Hindi</option>
+   <option value="en-US">English (US)</option>
+  </select>
+  <p>Chats, workspace and memory are stored locally in this browser.</p>
   <div style="display:flex;justify-content:flex-end;gap:8px">
-   <button onclick="closeSettings()">Close</button>
-   <button onclick="saveSettings()">Save</button>
+   <button onclick="closeSettings()">Close</button><button onclick="saveSettings()">Save</button>
   </div>
  </div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
+"use strict";
 const API_URL="https://vicnex-api.verma-ujjwal2014.workers.dev/";
 const STORAGE_KEY="abhinova_advanced_chats_v1";
 const SETTINGS_KEY="abhinova_settings_v1";
+const MEMORY_KEY="abhinova_memory_v2";
+const PROJECT_KEY="abhinova_projects_v2";
+const NOTE_KEY="abhinova_notes_v2";
 
-let chats=[];
-let currentChatId=null;
-let currentMode="general";
-let isLoading=false;
-let attachedText="";
-let attachedName="";
+let chats=[],currentChatId=null,currentMode="general";
+let isLoading=false,attachedText="",attachedName="";
+let projects=[],notes=[],recognition=null;
 
-function uid(){return "chat_"+Date.now()+"_"+Math.random().toString(36).slice(2,7)}
+function uid(){return "id_"+Date.now()+"_"+Math.random().toString(36).slice(2,8)}
 function currentChat(){return chats.find(c=>c.id===currentChatId)}
-
+function safeParse(key,fallback){
+ try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}
+ catch(e){return fallback}
+}
 function saveChats(){
  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(chats))}
  catch(e){showToast("Storage full. Export old chats.")}
 }
-
 function loadChats(){
- try{chats=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}
- catch(e){chats=[]}
+ chats=safeParse(STORAGE_KEY,[]);
  if(!Array.isArray(chats))chats=[];
  if(chats.length)currentChatId=chats[0].id;
  else newChat();
- renderHistory();
- renderMessages();
+ renderHistory();renderMessages();
 }
-
 function newChat(){
  const chat={id:uid(),title:"New conversation",messages:[],updated:Date.now()};
- chats.unshift(chat);
- currentChatId=chat.id;
- saveChats();renderHistory();renderMessages();closeSidebarOnMobile();
+ chats.unshift(chat);currentChatId=chat.id;
+ saveChats();renderHistory();renderMessages();clearPanel();closeSidebarOnMobile();
 }
-
 function selectChat(id){
- currentChatId=id;renderHistory();renderMessages();closeSidebarOnMobile();
+ currentChatId=id;renderHistory();renderMessages();clearPanel();closeSidebarOnMobile();
 }
-
 function deleteChat(id,event){
  if(event)event.stopPropagation();
+ if(!confirm("Delete this conversation?"))return;
  chats=chats.filter(c=>c.id!==id);
  if(currentChatId===id)currentChatId=chats[0]?.id||null;
  if(!currentChatId){newChat();return}
  saveChats();renderHistory();renderMessages();
 }
-
+function renameChat(id){
+ const chat=chats.find(c=>c.id===id);if(!chat)return;
+ const name=prompt("Enter conversation name:",chat.title);
+ if(name&&name.trim()){chat.title=name.trim().slice(0,70);saveChats();renderHistory()}
+}
 function renderHistory(){
- const el=document.getElementById("history");
- el.replaceChildren();
- chats.forEach(chat=>{
+ const el=document.getElementById("history");el.replaceChildren();
+ const q=(document.getElementById("chatSearch")?.value||"").toLowerCase();
+ chats.filter(c=>c.title.toLowerCase().includes(q)).forEach(chat=>{
   const item=document.createElement("div");
   item.className="history-item"+(chat.id===currentChatId?" active":"");
-  const name=document.createElement("span");
-  name.className="history-name";
-  name.textContent="▤ "+chat.title;
-  name.onclick=()=>selectChat(chat.id);
-  const del=document.createElement("button");
-  del.className="delete-chat";del.textContent="×";
-  del.onclick=e=>deleteChat(chat.id,e);
-  item.append(name,del);el.append(item);
+  const name=document.createElement("span");name.className="history-name";
+  name.textContent="▤ "+chat.title;name.onclick=()=>selectChat(chat.id);
+  const rename=document.createElement("button");rename.className="delete-chat";rename.textContent="✎";rename.title="Rename";rename.onclick=e=>{e.stopPropagation();renameChat(chat.id)};
+  const del=document.createElement("button");del.className="delete-chat";del.textContent="×";del.title="Delete";del.onclick=e=>deleteChat(chat.id,e);
+  item.append(name,rename,del);el.append(item);
  });
 }
-
 function addWelcome(area){
- const wrap=document.createElement("div");
- wrap.className="welcome";
- wrap.innerHTML=`
- <div class="welcome-logo">✧</div>
- <h1>ABHINOVA</h1>
- <p>Your AI workspace for learning, creating and exploring.<br>
- <span style="color:#00e5ff">Developed by ABNEX AI</span></p>
+ const wrap=document.createElement("div");wrap.className="welcome";
+ wrap.innerHTML=`<div class="welcome-logo">✧</div><h1>ABHINOVA</h1>
+ <p>Your AI workspace for learning, creating and exploring.<br><span style="color:#00e5ff">Developed by ABNEX AI</span></p>
  <div class="cards">
-  <button class="suggestion" onclick="suggest('Explain quantum physics in simple language')"><strong>⚛ Explore Science</strong>Understand the universe.</button>
-  <button class="suggestion" onclick="suggest('Teach me a new topic step by step')"><strong>🎓 Learn Something</strong>Build your knowledge.</button>
-  <button class="suggestion" onclick="suggest('Help me create a modern website')"><strong>⌘ Build with Code</strong>Turn ideas into projects.</button>
-  <button class="suggestion" onclick="suggest('Write an interesting science fiction story')"><strong>✎ Create Stories</strong>Bring imagination to life.</button>
+ <button class="suggestion" onclick="suggest('Explain quantum physics in simple language')"><strong>⚛ Explore Science</strong>Understand the universe.</button>
+ <button class="suggestion" onclick="suggest('Teach me a new topic step by step')"><strong>🎓 Learn Something</strong>Build your knowledge.</button>
+ <button class="suggestion" onclick="suggest('Help me create a modern website')"><strong>⌘ Build with Code</strong>Turn ideas into projects.</button>
+ <button class="suggestion" onclick="suggest('Write an interesting science fiction story')"><strong>✎ Create Stories</strong>Bring imagination to life.</button>
  </div>`;
  area.append(wrap);
 }
-
+function renderFormattedText(content){
+ const fragment=document.createDocumentFragment();
+ const chunks=String(content).split("```");
+ chunks.forEach((part,i)=>{
+  if(i%2===1){
+   const pre=document.createElement("pre"),code=document.createElement("code");
+   code.textContent=part.replace(/^\w+\n/,"");pre.append(code);fragment.append(pre);
+  }else{
+   const span=document.createElement("span");span.textContent=part;fragment.append(span);
+  }
+ });
+ return fragment;
+}
 function renderMessages(){
- const area=document.getElementById("messages");
- area.replaceChildren();
+ const area=document.getElementById("messages");area.replaceChildren();
  const chat=currentChat();
  if(!chat||!chat.messages.length){addWelcome(area);return}
-
  chat.messages.forEach((msg,index)=>{
-  const row=document.createElement("div");
-  row.className="message "+(msg.role==="user"?"user":"assistant");
-  const avatar=document.createElement("div");
-  avatar.className="avatar";
-  avatar.textContent=msg.role==="user"?"U":"A";
-  const bubble=document.createElement("div");
-  bubble.className="bubble";
-  bubble.append(renderFormattedText(msg.content));
-  row.append(avatar,bubble);
-  area.append(row);
-
+  const row=document.createElement("div");row.className="message "+(msg.role==="user"?"user":"assistant");
+  const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=msg.role==="user"?"U":"A";
+  const bubble=document.createElement("div");bubble.className="bubble";
+  bubble.append(renderFormattedText(msg.content));row.append(avatar,bubble);area.append(row);
   if(msg.role==="assistant"){
-   const tools=document.createElement("div");
-   tools.className="message-tools";
-   const copy=document.createElement("button");
-   copy.textContent="Copy";copy.onclick=()=>copyText(msg.content);
-   const speak=document.createElement("button");
-   speak.textContent="🔊 Read aloud";speak.onclick=()=>speakText(msg.content);
-   const regen=document.createElement("button");
-   regen.textContent="↻ Regenerate";
-   regen.onclick=()=>regenerate(index);
+   const tools=document.createElement("div");tools.className="message-tools";
+   const copy=document.createElement("button");copy.textContent="Copy";copy.onclick=()=>copyText(msg.content);
+   const speak=document.createElement("button");speak.textContent="🔊 Read aloud";speak.onclick=()=>speakText(msg.content);
+   const regen=document.createElement("button");regen.textContent="↻ Regenerate";regen.onclick=()=>regenerate(index);
    tools.append(copy,speak,regen);bubble.append(tools);
   }
  });
  area.scrollTop=area.scrollHeight;
 }
-
-function renderFormattedText(text){
- const fragment=document.createDocumentFragment();
- const lines=String(text).split("```");
- lines.forEach((part,i)=>{
-  if(i%2===1){
-   const pre=document.createElement("pre");
-   const code=document.createElement("code");
-   code.textContent=part.replace(/^\w+\n/,"");
-   pre.append(code);fragment.append(pre);
-  }else{
-   const span=document.createElement("span");
-   span.textContent=part;
-   fragment.append(span);
-  }
- });
- return fragment;
-}
-
 function setMode(mode,button){
  currentMode=mode;
- document.querySelectorAll(".mode").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
+ document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
  showToast(mode.toUpperCase()+" MODE SELECTED");
 }
-
-function suggest(text){
- const input=document.getElementById("prompt");
- input.value=text;sendMessage();
-}
-
-function handleKey(e){
- if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}
-}
-
-function autoResize(el){
- el.style.height="auto";
- el.style.height=Math.min(el.scrollHeight,150)+"px";
-}
-
+function suggest(text){const input=document.getElementById("prompt");input.value=text;sendMessage()}
+function handleKey(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}}
+function autoResize(el){el.style.height="auto";el.style.height=Math.min(el.scrollHeight,150)+"px"}
 function addMessage(role,content){
  const chat=currentChat();if(!chat)return;
- chat.messages.push({role,content});
- chat.updated=Date.now();
- if(role==="user"&&chat.title==="New conversation"){
-  chat.title=content.slice(0,32)+(content.length>32?"…":"");
- }
+ chat.messages.push({role,content});chat.updated=Date.now();
+ if(role==="user"&&chat.title==="New conversation")chat.title=content.slice(0,32)+(content.length>32?"…":"");
  saveChats();renderHistory();renderMessages();
 }
-
+function getMemoryContext(){
+ const memory=safeParse(MEMORY_KEY,[]);
+ if(!Array.isArray(memory)||!memory.length)return "";
+ return "\n\nUser's saved local memory:\n"+memory.map(x=>"- "+x).join("\n");
+}
 async function sendMessage(){
  if(isLoading)return;
  const input=document.getElementById("prompt");
  let message=input.value.trim();
  if(!message&&!attachedText)return;
-
  if(attachedText){
   message+=(message?"\n\n":"")+"[Attached file: "+attachedName+"]\n"+attachedText;
   attachedText="";attachedName="";
  }
  input.value="";input.style.height="42px";
- addMessage("user",message);
- await requestAI();
+ addMessage("user",message);await requestAI();
 }
-
 async function requestAI(){
  const chat=currentChat();if(!chat)return;
  isLoading=true;
- const send=document.getElementById("sendBtn");
- send.disabled=true;
+ const send=document.getElementById("sendBtn");send.disabled=true;
  const area=document.getElementById("messages");
- const typing=document.createElement("div");
- typing.className="typing";typing.textContent="✧ ABHINOVA is thinking...";
+ const typing=document.createElement("div");typing.className="typing";typing.textContent="✧ ABHINOVA is thinking...";
  area.append(typing);area.scrollTop=area.scrollHeight;
-
  try{
-  const conversation=chat.messages.map(m=>({
-   role:m.role,content:m.content
-  }));
+  const conversation=chat.messages.map(m=>({role:m.role,content:m.content}));
+  const memory=getMemoryContext();
+  if(memory&&conversation.length){
+   conversation[conversation.length-1]={role:"user",content:conversation[conversation.length-1].content+memory};
+  }
   const response=await fetch(API_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    messages:conversation,
-    mode:currentMode
-   })
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({messages:conversation,mode:currentMode})
   });
   const data=await response.json();
   if(!response.ok)throw new Error(data.details||data.error||"Server error "+response.status);
   if(!data.reply)throw new Error("The server returned no reply.");
   addMessage("assistant",data.reply);
  }catch(error){
-  addMessage("assistant","⚠️ Connection error\n\n"+error.message+"\n\nPlease check your internet connection and Cloudflare Worker.");
+  addMessage("assistant","⚠️ Connection error\n\n"+error.message+"\n\nCheck your internet connection and Cloudflare Worker deployment.");
  }finally{
-  typing.remove();
-  isLoading=false;send.disabled=false;
-  document.getElementById("prompt").focus();
+  typing.remove();isLoading=false;send.disabled=false;document.getElementById("prompt").focus();
  }
 }
-
 async function regenerate(index){
  if(isLoading)return;
  const chat=currentChat();
  if(!chat||index!==chat.messages.length-1||chat.messages[index].role!=="assistant")return;
- chat.messages.pop();saveChats();renderMessages();
- await requestAI();
+ chat.messages.pop();saveChats();renderMessages();await requestAI();
 }
-
 function clearCurrent(){
  const chat=currentChat();if(!chat)return;
  if(!confirm("Clear this conversation?"))return;
- chat.messages=[];chat.title="New conversation";
- saveChats();renderHistory();renderMessages();
+ chat.messages=[];chat.title="New conversation";saveChats();renderHistory();renderMessages();
 }
-
-function copyText(text){
- if(navigator.clipboard){
-  navigator.clipboard.writeText(text).then(()=>showToast("Copied"));
- }else showToast("Clipboard unavailable");
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);showToast("Copied")}
+ catch(e){showToast("Clipboard unavailable in this browser")}
 }
-
 function exportChat(){
- const chat=currentChat();
- if(!chat||!chat.messages.length){showToast("No messages to export");return}
+ const chat=currentChat();if(!chat||!chat.messages.length){showToast("No messages to export");return}
  const content=chat.messages.map(m=>(m.role==="user"?"YOU":"ABHINOVA")+"\n"+m.content).join("\n\n----------------\n\n");
- const blob=new Blob([content],{type:"text/plain"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="abhinova-chat.txt";a.click();
- URL.revokeObjectURL(url);
- showToast("Chat exported");
+ downloadText("abhinova-chat.txt",content);
 }
-
+function downloadText(filename,text){
+ const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 function toggleTheme(){
  document.body.classList.toggle("light");
  localStorage.setItem("abhinova_theme",document.body.classList.contains("light")?"light":"dark");
 }
-
 function openSettings(){
- let settings={};
- try{settings=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}")}catch(e){}
- document.getElementById("displayName").value=settings.name||"";
+ const s=safeParse(SETTINGS_KEY,{});
+ document.getElementById("displayName").value=s.name||"";
+ document.getElementById("voiceLanguage").value=s.language||"en-IN";
  document.getElementById("settingsModal").classList.add("show");
 }
 function closeSettings(){document.getElementById("settingsModal").classList.remove("show")}
 function saveSettings(){
- localStorage.setItem(SETTINGS_KEY,JSON.stringify({name:document.getElementById("displayName").value.trim()}));
+ localStorage.setItem(SETTINGS_KEY,JSON.stringify({
+ name:document.getElementById("displayName").value.trim(),
+ language:document.getElementById("voiceLanguage").value
+ }));
  closeSettings();showToast("Settings saved");
 }
-
+function getLanguage(){return safeParse(SETTINGS_KEY,{}).language||"en-IN"}
 function showToast(message){
- const el=document.getElementById("toast");
- el.textContent=message;el.style.display="block";
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>el.style.display="none",2400);
+ const el=document.getElementById("toast");el.textContent=message;el.style.display="block";
+ clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2600);
 }
-
 function toggleSidebar(){document.getElementById("sidebar").classList.toggle("open")}
-function closeSidebarOnMobile(){
- if(innerWidth<=750)document.getElementById("sidebar").classList.remove("open");
-}
-
+function closeSidebarOnMobile(){if(innerWidth<=750)document.getElementById("sidebar").classList.remove("open")}
 function startVoice(){
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!Recognition){showToast("Voice input is not supported in this browser.");return}
- const recognition=new Recognition();
- recognition.lang="en-IN";
- recognition.interimResults=false;
+ if(recognition){try{recognition.stop()}catch(e){}}
+ recognition=new Recognition();recognition.lang=getLanguage();recognition.interimResults=false;
  recognition.onresult=e=>{
   const input=document.getElementById("prompt");
-  input.value+=(input.value?" ":"")+e.results[0][0].transcript;
-  autoResize(input);
+  input.value+=(input.value?" ":"")+e.results[0][0].transcript;autoResize(input);
  };
  recognition.onerror=()=>showToast("Voice recognition failed.");
+ recognition.onend=()=>showToast("Voice input ended.");
  recognition.start();showToast("Listening...");
 }
-
 function speakText(text){
  if(!("speechSynthesis" in window)){showToast("Voice output unavailable.");return}
- speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang="en-IN";utterance.rate=1;
- speechSynthesis.speak(utterance);
+ speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang=getLanguage();utterance.rate=1;speechSynthesis.speak(utterance);
 }
-
+function stopSpeaking(){if("speechSynthesis" in window)speechSynthesis.cancel()}
 function readFile(event){
  const file=event.target.files[0];if(!file)return;
+ const allowed=["txt","md","csv","json","html","js","css"];
+ const ext=file.name.split(".").pop().toLowerCase();
+ if(!allowed.includes(ext)){showToast("Unsupported file type.");event.target.value="";return}
  if(file.size>500000){showToast("File must be smaller than 500 KB.");event.target.value="";return}
  const reader=new FileReader();
  reader.onload=()=>{
-  attachedText=String(reader.result||"");
-  attachedName=file.name;
+  attachedText=String(reader.result||"");attachedName=file.name;
   showToast("Attached: "+file.name+" — send a message to analyze it");
  };
  reader.onerror=()=>showToast("Could not read this file.");
- reader.readAsText(file);
- event.target.value="";
+ reader.readAsText(file);event.target.value="";
+}
+function clearPanel(){document.getElementById("toolPanel").replaceChildren()}
+
+/* DEEP RESEARCH WORKSPACE */
+function openResearch(){
+ currentMode="research";document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode==="research"));
+ const panel=document.getElementById("toolPanel");
+ panel.innerHTML=`<div class="panel"><h3>🔎 Deep Research Workspace</h3>
+ <p>Create a research plan and ask ABHINOVA to prepare a structured report. Live source verification requires a connected web-search service.</p>
+ <input id="researchTopic" placeholder="Enter your research topic">
+ <div class="panel-actions"><button class="primary" onclick="startResearch()">Create research report</button><button onclick="searchWeb()">Open web search</button></div>
+ <div id="researchLinks"></div></div>`;
+ document.getElementById("chatArea").scrollTop=0;
+}
+function startResearch(){
+ const topic=document.getElementById("researchTopic").value.trim();if(!topic)return showToast("Enter a research topic.");
+ const prompt="Act as a careful research assistant. Prepare a structured research report about: "+topic+". Include an overview, key questions, background, major findings, differing viewpoints, limitations, and a conclusion. Clearly distinguish established facts from uncertainty. Do not invent citations or claim to have browsed live sources.";
+ document.getElementById("prompt").value=prompt;sendMessage();
+}
+function searchWeb(){
+ const topic=document.getElementById("researchTopic")?.value.trim();if(!topic)return showToast("Enter a topic first.");
+ window.open("https://www.google.com/search?q="+encodeURIComponent(topic)," _blank","noopener");
 }
 
+/* IMAGE STUDIO: prompt creation and export, not image generation */
+function openImageStudio(){
+ const panel=document.getElementById("toolPanel");
+ panel.innerHTML=`<div class="panel"><h3>✧ AI Image Studio</h3>
+ <p>Build detailed image prompts. Actual image generation needs a connected image-generation service.</p>
+ <input id="imgSubject" placeholder="Subject / scene">
+ <input id="imgStyle" placeholder="Style (e.g. cinematic, 3D, watercolor)">
+ <input id="imgMood" placeholder="Lighting / mood">
+ <textarea id="imgDetails" placeholder="Extra details, colors, composition..."></textarea>
+ <div class="panel-actions"><button class="primary" onclick="buildImagePrompt()">Build prompt</button><button onclick="clearImagePrompt()">Clear</button></div>
+ <textarea id="imagePromptOutput" placeholder="Your generated prompt will appear here"></textarea>
+ <div class="panel-actions"><button onclick="copyText(document.getElementById('imagePromptOutput').value)">Copy prompt</button><button onclick="downloadText('abhinova-image-prompt.txt',document.getElementById('imagePromptOutput').value)">Export prompt</button></div></div>`;
+}
+function buildImagePrompt(){
+ const subject=document.getElementById("imgSubject").value.trim();
+ if(!subject)return showToast("Enter an image subject.");
+ const style=document.getElementById("imgStyle").value.trim();
+ const mood=document.getElementById("imgMood").value.trim();
+ const details=document.getElementById("imgDetails").value.trim();
+ document.getElementById("imagePromptOutput").value=
+ "Create an image of "+subject+". Style: "+(style||"high quality editorial")+" . Lighting and mood: "+(mood||"balanced cinematic lighting")+". Additional details: "+details+". Composition should be clear, coherent and visually polished.";
+ showToast("Image prompt created.");
+}
+function clearImagePrompt(){
+ ["imgSubject","imgStyle","imgMood","imgDetails","imagePromptOutput"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=""});
+}
+
+/* MEMORY: browser-local saved facts */
+function openMemory(){
+ const memory=safeParse(MEMORY_KEY,[]);
+ const panel=document.getElementById("toolPanel");
+ panel.innerHTML=`<div class="panel"><h3>🧠 Memory Intelligence</h3>
+ <p>Save preferences or project notes locally in this browser. This is not cloud-synced memory.</p>
+ <textarea id="memoryInput" placeholder="Example: I prefer step-by-step explanations."></textarea>
+ <div class="panel-actions"><button class="primary" onclick="saveMemory()">Save memory</button><button onclick="clearMemory()">Clear all memory</button></div>
+ <div id="memoryList"></div></div>`;
+ renderMemoryList();
+}
+function renderMemoryList(){
+ const list=document.getElementById("memoryList");if(!list)return;
+ const memory=safeParse(MEMORY_KEY,[]);list.replaceChildren();
+ memory.forEach((item,index)=>{
+  const row=document.createElement("div");row.className="list-item";
+  const span=document.createElement("span");span.textContent=item;
+  const del=document.createElement("button");del.textContent="Delete";del.style.float="right";
+  del.onclick=()=>{const m=safeParse(MEMORY_KEY,[]);m.splice(index,1);localStorage.setItem(MEMORY_KEY,JSON.stringify(m));renderMemoryList()};
+  row.append(span,del);list.append(row);
+ });
+ if(!memory.length)list.textContent="No saved memories yet.";
+}
+function saveMemory(){
+ const input=document.getElementById("memoryInput"),value=input.value.trim();if(!value)return showToast("Write something to save.");
+ const memory=safeParse(MEMORY_KEY,[]);memory.push(value);
+ localStorage.setItem(MEMORY_KEY,JSON.stringify(memory));input.value="";renderMemoryList();showToast("Memory saved in this browser.");
+}
+function clearMemory(){
+ if(!confirm("Delete all saved local memories?"))return;
+ localStorage.removeItem(MEMORY_KEY);renderMemoryList();showToast("Local memory cleared.");
+}
+
+/* WORKSPACE: local projects and notes */
+function openWorkspace(){
+ projects=safeParse(PROJECT_KEY,[]);notes=safeParse(NOTE_KEY,[]);
+ const panel=document.getElementById("toolPanel");
+ panel.innerHTML=`<div class="panel"><h3>🗂 ABHINOVA Workspace</h3>
+ <p>Create local projects and notes. Data stays in this browser.</p>
+ <input id="projectName" placeholder="New project name">
+ <div class="panel-actions"><button class="primary" onclick="addProject()">＋ Create project</button></div>
+ <div id="projectList"></div><hr style="border-color:#ffffff18;margin:16px 0">
+ <h3>📝 Quick Notes</h3><textarea id="noteInput" placeholder="Write a note..."></textarea>
+ <div class="panel-actions"><button class="primary" onclick="addNote()">Save note</button><button onclick="exportNotes()">Export notes</button></div>
+ <div id="noteList"></div></div>`;
+ renderWorkspace();
+}
+function addProject(){
+ const name=document.getElementById("projectName").value.trim();if(!name)return showToast("Enter a project name.");
+ projects=safeParse(PROJECT_KEY,[]);projects.unshift({id:uid(),name,created:Date.now()});
+ localStorage.setItem(PROJECT_KEY,JSON.stringify(projects));document.getElementById("projectName").value="";renderWorkspace();
+}
+function renderWorkspace(){
+ const pl=document.getElementById("projectList"),nl=document.getElementById("noteList");
+ if(!pl||!nl)return;
+ projects=safeParse(PROJECT_KEY,[]);notes=safeParse(NOTE_KEY,[]);
+ pl.replaceChildren();nl.replaceChildren();
+ projects.forEach(p=>{
+  const row=document.createElement("div");row.className="list-item";
+  const label=document.createElement("span");label.textContent="📁 "+p.name;
+  const del=document.createElement("button");del.textContent="Delete";del.style.float="right";
+  del.onclick=()=>{projects=projects.filter(x=>x.id!==p.id);localStorage.setItem(PROJECT_KEY,JSON.stringify(projects));renderWorkspace()};
+  row.append(label,del);pl.append(row);
+ });
+ if(!projects.length)pl.textContent="No projects yet.";
+ notes.forEach((n,i)=>{
+  const row=document.createElement("div");row.className="list-item";
+  const label=document.createElement("span");label.textContent=n.text;
+  const del=document.createElement("button");del.textContent="Delete";del.style.float="right";
+  del.onclick=()=>{notes=safeParse(NOTE_KEY,[]);notes.splice(i,1);localStorage.setItem(NOTE_KEY,JSON.stringify(notes));renderWorkspace()};
+  row.append(label,del);nl.append(row);
+ });
+ if(!notes.length)nl.textContent="No notes saved.";
+}
+function addNote(){
+ const input=document.getElementById("noteInput"),text=input.value.trim();if(!text)return showToast("Write a note first.");
+ notes=safeParse(NOTE_KEY,[]);notes.unshift({text,created:Date.now()});
+ localStorage.setItem(NOTE_KEY,JSON.stringify(notes));input.value="";renderWorkspace();showToast("Note saved.");
+}
+function exportNotes(){
+ const ns=safeParse(NOTE_KEY,[]);
+ if(!ns.length)return showToast("No notes to export.");
+ downloadText("abhinova-notes.txt",ns.map(n=>n.text).join("\n\n---\n\n"));
+}
+function openSettingsFromPanel(){openSettings()}
+
+/* INIT */
 const savedTheme=localStorage.getItem("abhinova_theme");
 if(savedTheme==="light")document.body.classList.add("light");
 loadChats();
